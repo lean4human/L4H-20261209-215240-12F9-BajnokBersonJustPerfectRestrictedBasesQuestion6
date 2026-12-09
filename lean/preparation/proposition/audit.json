@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The statement is about size s+1 and at most s summands, so neither the neighboring size ranges nor an exactly-s restriction is silently included.",
+      "clause": "question-6",
+      "conclusion": "The source noncyclic requirement is represented by the final conjunct ¬ IsAddCyclic G, with the same direction and no reversal of the question.",
+      "definitions": "The phrase perfect restricted s-basis is represented by the named predicate IsPerfectRestrictedBasis over a Finset A in an additive commutative group.",
+      "dependencies": "The fixed result declaration is a universal theorem over the same group, finiteness, positive-s, cardinality, and basis assumptions.",
+      "hypotheses": "The target retains finite abelian structure, positive s, and exactly s+1 elements in A before imposing the representation property.",
+      "nonvacuity": "Proposition 5 supplies cyclic examples for every positive s, leaving the noncyclic existence question meaningful rather than vacuous.",
+      "quantifiers": "The paper asks an existential question about whether any noncyclic group has such a basis. The target expresses existence of G, instances, s, and A, then requires the basis predicate and noncyclicity.",
+      "scope_and_credit": "The wording and attribution remain Béla Bajnok, Connor Berson, and Hoang Anh Just, Question 6, arXiv:2211.13675v1, §4 PDF page 8. The paper wording recorded in the original review is “Question 6 Are there any noncyclic groups that have a perfect restricted s-basis of size s + 1?”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite abelian groups of any cardinality and any positive s remain in scope, including the small cyclic examples used for context.",
+      "clause": "finite-abelian-domain",
+      "conclusion": "The theorem conclusion IsAddCyclic G directly addresses the complement of the source domain restriction without changing the group class.",
+      "definitions": "AddCommGroup G captures the additive abelian operation and Fintype G captures finiteness. DecidableEq G supplies the finite-set representation interface.",
+      "dependencies": "The upstream result has [AddCommGroup G], [Fintype G], and [DecidableEq G] in its claim, matching the target instances.",
+      "hypotheses": "No order, prime-order, or cyclic assumption is added to the target hypotheses. Noncyclicity remains an explicit requested property.",
+      "nonvacuity": "The paper itself constructs finite cyclic examples, confirming that the finite abelian domain has concrete instances under the stated conventions.",
+      "quantifiers": "The paper-wide convention applies to every group considered in the question. The target existentially supplies a type, AddCommGroup instance, and Fintype instance.",
+      "scope_and_credit": "This clause records the paper-wide domain convention from the introduction and does not attribute the later Lean theorem to the paper authors. The paper wording recorded in the original review is “Throughout this paper we let G be an additively written finite abelian group.”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "T may be empty, and its sum is 0. The inequality is non-strict, so all subset sizes from zero through s are admitted.",
+      "clause": "restricted-basis-definition",
+      "conclusion": "The equality ∑ x ∈ T, x = g has the same sum-to-element direction as the source definition and is not inverted.",
+      "definitions": "T ⊆ A and T.card ≤ s encode use of distinct elements from A and at most s summands. The Finset sum is the additive representation of g.",
+      "dependencies": "The fixed upstream IsPerfectRestrictedBasis uses the same Finset predicate body, including subset, cardinality, and sum conditions.",
+      "hypotheses": "A is a Finset of G and the target separately fixes A.card = s+1. No repeated summand can enter a Finset witness.",
+      "nonvacuity": "The source identifies perfect restricted bases through these unique restricted sums, and Proposition 5 gives examples satisfying the definition.",
+      "quantifiers": "For each g in G the target has ∃! T, so existence and uniqueness are both retained. T is a Finset, hence representation order is ignored.",
+      "scope_and_credit": "The definition is credited to Bajnok, Berson, and Just as the paper source, while the Finset formalization is the frozen Lean contribution. The paper wording recorded in the original review is “A is a perfect restricted s-basis of G if each element of G can be written uniquely as the sum of at most s distinct elements of A.”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least allowed value s=1 is included by 1 ≤ s, and the size is then exactly two elements, with no excluded endpoint.",
+      "clause": "positive-size",
+      "conclusion": "The size clause is a hypothesis of the existence proposition, exactly as Question 6 states, and is passed unchanged to the upstream result.",
+      "definitions": "A.card = s + 1 is the unordered finite-set meaning of basis size s+1, and Finset cardinality prevents duplicate elements.",
+      "dependencies": "The upstream claim takes 1 ≤ s and A.card = s + 1 as separate premises before deriving cyclicity.",
+      "hypotheses": "The target does not replace positivity with s > 0 in another domain or alter the requested size to 2s+1 or another neighboring range.",
+      "nonvacuity": "Proposition 5 explicitly asserts a cyclic example for every positive s, including the same size formula.",
+      "quantifiers": "The paper says positive integer s and the target quantifies s : ℕ with 1 ≤ s. The cardinality condition is attached to the same witness A.",
+      "scope_and_credit": "The positive-s and size facts are source conditions from the paper, while their natural-number encoding is part of the frozen target. The paper wording recorded in the original review is “For every positive integer s, the cyclic group of order 2s+1 − 1 has a perfect restricted s-basis of size s + 1.”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The element g=0 is included, and the empty witness is allowed when it is the unique admissible representation of zero.",
+      "clause": "all-elements-quantifier",
+      "conclusion": "The sum equation ends with = g, exactly matching the source requirement that every group element arise from a restricted subset sum.",
+      "definitions": "The witness type Finset G provides an unordered subset, and the predicate includes membership in A, the at-most-s bound, and the sum equation.",
+      "dependencies": "The fixed result consumes the same hbasis predicate pointwise for its bijection and coset arguments.",
+      "hypotheses": "The quantifier ranges over all elements of the finite group and imposes no omitted nonzero or proper-subset condition on g.",
+      "nonvacuity": "The definition is instantiated by the cyclic constructions in Proposition 5, so universal coverage is an active requirement.",
+      "quantifiers": "The source says each element of G, and the target uses ∀ g : G. The inner ∃! preserves both existence and uniqueness for every element.",
+      "scope_and_credit": "This clause isolates the all-elements and unique-representation language from the paper definition and checks its exact Lean quantifier. The paper wording recorded in the original review is “each element of G can be written uniquely as the sum of at most s distinct elements of A”.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No neighboring Question 7, 10, 11, or 12 size or exact-sum condition is added to this target proposition.",
+      "clause": "existence-target",
+      "conclusion": "The solution proves ¬ wishpool_target_prop by applying the fixed result and contradicting the witness noncyclicity, so the disproof direction is correct.",
+      "definitions": "wishpool_target_prop combines the perfect restricted basis predicate, the size and positivity clauses, and the noncyclic group property in one proposition.",
+      "dependencies": "Solution.lean imports Target and the pinned D5.S3.FiniteGroups.BajnokBersonJustPerfectRestrictedBasis module at the recorded revision.",
+      "hypotheses": "All assumptions occur inside the existential witness and are available to the fixed universal result after destructuring the package.",
+      "nonvacuity": "The proposition is a genuine existence question despite the negative result because the paper gives cyclic examples under the same basis-size regime.",
+      "quantifiers": "The target definition begins with an existential package for G, its instances, s, and A, which is the formal yes-or-no form of the paper question.",
+      "scope_and_credit": "The target is registered as an open question with the three paper authors credited as proposers, and the Lean theorem is cited as later prior resolution. The paper wording recorded in the original review is “Are there any noncyclic groups that have a perfect restricted s-basis of size s + 1?”.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c3f6669932fe1b8d786cd0731042d309fff3a185cbdfdf0ec5be0a687e59b5b9",
+  "repository": "lean4human/L4H-20261209-215240-12F9-BajnokBersonJustPerfectRestrictedBasesQuestion6",
+  "reviewer_operation": "site-review-mw1ywq23Qx32DJ6hQ499aEqlmC1yqjI9KdyiN4WU6Dw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete Question 6 sentence after Proposition 5, the paper definition of perfect restricted s-basis, the finite abelian and positive-s context, the size and at-most-s restrictions, the empty-subset convention, and the frozen Lean target. The six clauses cover every source condition and conclusion. The adjacent Questions 7, 10, 11, and 12 were separately recorded with their page and section coordinates and are independent questions, so no source clause belonging to them is omitted from this review.",
+  "source_digest": "643794b290e0510bd0c8b2961adc9ae86a7c2464fdaed0241745b567de1ccef9",
+  "target_id": "proposition"
+}

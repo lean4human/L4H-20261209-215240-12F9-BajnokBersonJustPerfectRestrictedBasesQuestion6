@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "noncyclic abelian group $G$",
+      "id": "question-6",
+      "lean_fragment": "¬ IsAddCyclic G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "finite noncyclic abelian group $G$",
+      "id": "finite-abelian-domain",
+      "lean_fragment": "(G : Type) (groupInst : AddCommGroup G) (_finiteInst : Fintype G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a unique subset $T\\subseteq A$ with $|T|\\le s$ and $\\sum_{t\\in T}t=g$",
+      "id": "restricted-basis-definition",
+      "lean_fragment": "∃! T : Finset G, T ⊆ A ∧ T.card ≤ s ∧ ∑ x ∈ T, x = g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a positive integer $s$, and a subset $A\\subseteq G$ of size $s+1$",
+      "id": "positive-size",
+      "lean_fragment": "1 ≤ s ∧ A.card = s + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $g\\in G$, there is a unique subset $T\\subseteq A$",
+      "id": "all-elements-quantifier",
+      "lean_fragment": "∀ g : G, ∃! T : Finset G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a finite noncyclic abelian group $G$, a positive integer $s$, and a subset $A\\subseteq G$ of size $s+1$ such that, for each $g\\in G$, there is a unique subset $T\\subseteq A$ with $|T|\\le s$ and $\\sum_{t\\in T}t=g$?",
+      "id": "existence-target",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-58cf5e8faeed1ad633cf555336f61cf8ced4d5fd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target encodes a universal unique Finset witness for every g, with T subset of A, T.card at most s, and the Finset sum equal to g. It also requires A.card = s + 1 and ¬ IsAddCyclic G. The fixed result declaration concludes IsAddCyclic G, so the submitted theorem proves the target negation.",
+      "credit": "Béla Bajnok, Connor Berson, and Hoang Anh Just pose Question 6 immediately after Proposition 5 in §4, PDF page 8 of arXiv:2211.13675v1 dated 24 November 2022. The paper context fixes finite abelian groups and positive integers s.",
+      "motivation": "Question 6 asks whether a finite noncyclic abelian group G can carry a perfect restricted s-basis A of size s+1. After JSON decoding, the English statement contains G, s, A\\subseteq G, s+1, g\\in G, T\\subseteq A, |T|\\le s, and \\sum_{t\\in T}t=g. The KaTeX replay reports every item with displayMode false and warnings [].",
+      "statement": "Do there exist a finite noncyclic abelian group $G$, a positive integer $s$, and a subset $A\\subseteq G$ of size $s+1$ such that, for each $g\\in G$, there is a unique subset $T\\subseteq A$ with $|T|\\le s$ and $\\sum_{t\\in T}t=g$?",
+      "title": "Perfect restricted s-bases of size s + 1 in noncyclic groups (Bajnok–Berson–Just, Question 6)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标对每个 g 要求唯一的 Finset T，明确 T ⊆ A、T.card ≤ s 且 Finset 求和等于 g，并要求 A.card = s + 1 与 ¬ IsAddCyclic G。固定结果声明给出 IsAddCyclic G，因此解答证明的是目标命题的否定。",
+      "credit": "Béla Bajnok、Connor Berson 与 Hoang Anh Just 在固定预印本第 4 节 PDF 第 8 页的命题 5 后提出第 6 问，版本为 arXiv:2211.13675v1（2022 年 11 月 24 日）。论文上下文规定 G 为有限交换群且 s 为正整数。",
+      "motivation": "第 6 问询问有限非循环交换群 G 是否能有大小为 s+1 的完美受限 s-基 A。请求 JSON 解码后的中文题面含有 G、s、A\\subseteq G、s+1、g\\in G、T\\subseteq A、|T|\\le s 和 \\sum_{t\\in T}t=g。KaTeX 同版复核中这些项目均为行内公式，warnings 均为空数组。",
+      "statement": "是否存在有限非循环交换群 $G$、正整数 $s$ 和大小为 $s+1$ 的子集 $A\\subseteq G$，使得对每个 $g\\in G$，都恰有一个子集 $T\\subseteq A$ 满足 $|T|\\le s$ 且 $\\sum_{t\\in T}t=g$？",
+      "title": "非循环群上大小为 s + 1 的完美受限 s-基（Bajnok–Berson–Just 问题 6）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215240-12F9-BajnokBersonJustPerfectRestrictedBasesQuestion6",
+  "review_scope": {
+    "boundary_cases": "The unique subset may be empty, giving the empty sum 0. The bound is at most s, distinctness is enforced by Finset, and the size condition is exactly s+1 as in Question 6.",
+    "correspondence": {
+      "conclusion": "The source asks for ¬ IsAddCyclic G in an existence witness. The frozen target uses that exact conjunction, while the fixed theorem concludes IsAddCyclic G and supports a disproof.",
+      "correspondence": "The decoded English and Chinese strings carry the same symbols and relations, and the frozen Target.lean bytes match the implementation target digest byte for byte.",
+      "definitions": "AddCommGroup with Fintype models the finite abelian context, Finset models a subset with distinct elements, and the unique Finset sum models order-free restricted representations.",
+      "hypotheses": "The target includes 1 ≤ s, A.card = s + 1, and for every g a unique T with T ⊆ A, T.card ≤ s, and sum T = g. The empty T remains permitted.",
+      "reviewer": "site-review-mw1ywq23Qx32DJ6hQ499aEqlmC1yqjI9KdyiN4WU6Dw",
+      "scope": "This review covers Question 6 only. Questions 7, 10, 11, and 12 are recorded as separate independent source coordinates and are not folded into this target.",
+      "source_statement": "The source asks for existence of a finite noncyclic group with a perfect restricted s-basis of size s+1, exactly the proposition encoded by wishpool_target_prop."
+    },
+    "dependencies": "The disproof imports Target and the fixed TrureTuring declaration at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, whose result has the same basis predicate and assumptions.",
+    "domains": "The paper uses finite abelian groups written additively and positive integer s. Lean uses AddCommGroup G, Fintype G, DecidableEq G, and the natural-number condition 1 ≤ s.",
+    "nonvacuity": "The source gives cyclic examples in Proposition 5 for every positive s, so the question concerns whether a noncyclic alternative exists. The Lean result rules out only the noncyclic conjunct.",
+    "preparer": "site-publication-58cf5e8faeed1ad633cf555336f61cf8ced4d5fd",
+    "reviewer": "site-review-mw1ywq23Qx32DJ6hQ499aEqlmC1yqjI9KdyiN4WU6Dw",
+    "source_sha256": "643794b290e0510bd0c8b2961adc9ae86a7c2464fdaed0241745b567de1ccef9",
+    "target_digest": "01e03884fa6272bdac79a3f7b6341f06bb733a07033ccd0272faf3d980bdc34d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Béla Bajnok",
+      "Connor Berson",
+      "Hoang Anh Just"
+    ],
+    "locator": "arXiv:2211.13675v1, §4, p. 8 (PDF page 8), Question 6, immediately after Proposition 5.",
+    "path": "README.md",
+    "prior_credit": "Béla Bajnok, Connor Berson and Hoang Anh Just pose Question 6 in the pinned preprint. Proposition 5 constructs cyclic examples. The cited TrureTuring theorem proves that every finite abelian group with such a basis is cyclic, giving a negative answer to Question 6.",
+    "revision": "58cf5e8faeed1ad633cf555336f61cf8ced4d5fd",
+    "sha256": "643794b290e0510bd0c8b2961adc9ae86a7c2464fdaed0241745b567de1ccef9"
+  },
+  "source_digest": "643794b290e0510bd0c8b2961adc9ae86a7c2464fdaed0241745b567de1ccef9",
+  "sources": {
+    "README.md": {
+      "sha256": "643794b290e0510bd0c8b2961adc9ae86a7c2464fdaed0241745b567de1ccef9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Unique representations by the sum of at most `s` distinct elements of `A`. -/\ndef BajnokBersonJustQ6.IsPerfectRestrictedBasis {G : Type} [AddCommGroup G]\n    [DecidableEq G] (s : ℕ) (A : Finset G) : Prop :=\n  ∀ g : G, ∃! T : Finset G, T ⊆ A ∧ T.card ≤ s ∧ ∑ x ∈ T, x = g\n\n/-- The existence question in Bajnok, Berson and Just, Question 6. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (G : Type) (groupInst : AddCommGroup G) (_finiteInst : Fintype G)\n    (decEqInst : DecidableEq G) (s : ℕ) (A : Finset G),\n    letI : AddCommGroup G := groupInst\n    letI : DecidableEq G := decEqInst\n    1 ≤ s ∧ A.card = s + 1 ∧ BajnokBersonJustQ6.IsPerfectRestrictedBasis s A ∧\n      ¬ IsAddCyclic G\n",
+    "state": "preparing",
+    "target_digest": "01e03884fa6272bdac79a3f7b6341f06bb733a07033ccd0272faf3d980bdc34d"
+  },
+  "target_id": "proposition"
+}
