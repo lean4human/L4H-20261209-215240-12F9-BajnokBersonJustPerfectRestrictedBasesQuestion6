@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215240-12F9-BajnokBersonJustPerfectRestrictedBasesQuestion6",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a finite noncyclic abelian group $G$, a positive integer $s$, and a subset $A\\subseteq G$ of size $s+1$ such that, for each $g\\in G$, there is a unique subset $T\\subseteq A$ with $|T|\\le s$ and $\\sum_{t\\in T}t=g$?",
+          "title": "Perfect restricted s-bases of size s + 1 in noncyclic groups (Bajnok–Berson–Just, Question 6)",
+          "value": "With $s+1$ basis elements, counting the admissible subsets forces $|G|=2^{s+1}-1$. Proposition 5 gives cyclic examples of that order. Question 6 asks whether a different abelian group structure can occur."
+        },
+        "zh": {
+          "statement": "是否存在有限非循环交换群 $G$、正整数 $s$ 和大小为 $s+1$ 的子集 $A\\subseteq G$，使得对每个 $g\\in G$，都恰有一个子集 $T\\subseteq A$ 满足 $|T|\\le s$ 且 $\\sum_{t\\in T}t=g$？",
+          "title": "非循环群上大小为 s + 1 的完美受限 s-基（Bajnok–Berson–Just 问题 6）",
+          "value": "当基有 $s+1$ 个元素时，对允许的子集计数可得 $|G|=2^{s+1}-1$。命题 5 给出了该阶数的循环群实例。第 6 问追问是否还能出现其他交换群结构。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Béla Bajnok",
+          "Connor Berson",
+          "Hoang Anh Just"
+        ],
+        "locator": "arXiv:2211.13675v1, §4, p. 8 (PDF page 8), Question 6, immediately after Proposition 5.",
+        "path": "README.md",
+        "prior_credit": "Béla Bajnok, Connor Berson and Hoang Anh Just pose Question 6 in the pinned preprint. Proposition 5 constructs cyclic examples. The cited TrureTuring theorem proves that every finite abelian group with such a basis is cyclic, giving a negative answer to Question 6.",
+        "revision": "58cf5e8faeed1ad633cf555336f61cf8ced4d5fd",
+        "sha256": "643794b290e0510bd0c8b2961adc9ae86a7c2464fdaed0241745b567de1ccef9"
+      },
+      "state": "preparing",
+      "target_digest": "01e03884fa6272bdac79a3f7b6341f06bb733a07033ccd0272faf3d980bdc34d"
+    }
+  }
 }
