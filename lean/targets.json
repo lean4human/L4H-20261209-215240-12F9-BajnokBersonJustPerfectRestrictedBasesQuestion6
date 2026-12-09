@@ -24,6 +24,30 @@
           "value": "当基有 $s+1$ 个元素时，对允许的子集计数可得 $|G|=2^{s+1}-1$。命题 5 给出了该阶数的循环群实例。第 6 问追问是否还能出现其他交换群结构。"
         }
       },
+      "review": {
+        "boundary_cases": "The unique subset may be empty, giving the empty sum 0. The bound is at most s, distinctness is enforced by Finset, and the size condition is exactly s+1 as in Question 6.",
+        "correspondence": {
+          "conclusion": "The source asks for ¬ IsAddCyclic G in an existence witness. The frozen target uses that exact conjunction, while the fixed theorem concludes IsAddCyclic G and supports a disproof.",
+          "correspondence": "The decoded English and Chinese strings carry the same symbols and relations, and the frozen Target.lean bytes match the implementation target digest byte for byte.",
+          "definitions": "AddCommGroup with Fintype models the finite abelian context, Finset models a subset with distinct elements, and the unique Finset sum models order-free restricted representations.",
+          "hypotheses": "The target includes 1 ≤ s, A.card = s + 1, and for every g a unique T with T ⊆ A, T.card ≤ s, and sum T = g. The empty T remains permitted.",
+          "reviewer": "site-review-mw1ywq23Qx32DJ6hQ499aEqlmC1yqjI9KdyiN4WU6Dw",
+          "scope": "This review covers Question 6 only. Questions 7, 10, 11, and 12 are recorded as separate independent source coordinates and are not folded into this target.",
+          "source_statement": "The source asks for existence of a finite noncyclic group with a perfect restricted s-basis of size s+1, exactly the proposition encoded by wishpool_target_prop."
+        },
+        "dependencies": "The disproof imports Target and the fixed TrureTuring declaration at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5, whose result has the same basis predicate and assumptions.",
+        "domains": "The paper uses finite abelian groups written additively and positive integer s. Lean uses AddCommGroup G, Fintype G, DecidableEq G, and the natural-number condition 1 ≤ s.",
+        "evidence": {
+          "audit_sha256": "01f4d2e8cfad1df851e47ac84915b333a32407e03aaff11f769aa243d37e700a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c3f6669932fe1b8d786cd0731042d309fff3a185cbdfdf0ec5be0a687e59b5b9"
+        },
+        "nonvacuity": "The source gives cyclic examples in Proposition 5 for every positive s, so the question concerns whether a noncyclic alternative exists. The Lean result rules out only the noncyclic conjunct.",
+        "preparer": "site-publication-58cf5e8faeed1ad633cf555336f61cf8ced4d5fd",
+        "reviewer": "site-review-mw1ywq23Qx32DJ6hQ499aEqlmC1yqjI9KdyiN4WU6Dw",
+        "source_sha256": "643794b290e0510bd0c8b2961adc9ae86a7c2464fdaed0241745b567de1ccef9",
+        "target_digest": "01e03884fa6272bdac79a3f7b6341f06bb733a07033ccd0272faf3d980bdc34d"
+      },
       "source": {
         "authors": [
           "Béla Bajnok",
@@ -36,7 +60,7 @@
         "revision": "58cf5e8faeed1ad633cf555336f61cf8ced4d5fd",
         "sha256": "643794b290e0510bd0c8b2961adc9ae86a7c2464fdaed0241745b567de1ccef9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "01e03884fa6272bdac79a3f7b6341f06bb733a07033ccd0272faf3d980bdc34d"
     }
   }
